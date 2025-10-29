@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Permite tráfego HTTP claro (não criptografado) para testes -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" overridePins="true"/>
+        </trust-anchors>
+    </base-config>
+    
+    <!-- Configuração específica para seu domínio -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">domcustos.com.br</domain>
+        <domain includeSubdomains="true">www.domcustos.com.br</domain>
+    </domain-config>
+</network-security-config>
